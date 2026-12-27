@@ -159,6 +159,19 @@
     .footer-col ul { list-style: none; display: grid; gap: 11px; }
     .footer-col a { text-decoration: none; font-size: 0.86rem; color: var(--platinum); transition: color .2s ease, padding-left .2s ease; }
     .footer-col a:hover { color: var(--blue-bright); padding-left: 4px; }
+    .footer-socials {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      padding: 20px 0; border-top: 1px solid var(--line);
+    }
+    .footer-socials p { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--platinum); }
+    .socials { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .socials a {
+      width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); color: var(--platinum);
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .socials a:hover { background: var(--blue); border-color: var(--blue); color: #fff; transform: translateY(-3px); }
+    .socials .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .footer-bottom {
       border-top: 1px solid var(--line); padding-top: 24px;
       display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -203,6 +216,15 @@
   </style>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="s-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="s-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="s-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="s-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="s-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+    <symbol id="s-pinterest" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.5 20.5 11 14"/><path d="M9.5 11a3 3 0 1 1 6 0c0 2.5-1.5 4-3 4-.8 0-1.3-.4-1.6-1"/></symbol>
+    <symbol id="s-twitter" viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></symbol>
+  </svg>
   <div class="atmosphere" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -221,7 +243,7 @@
       <p class="eyebrow">Error 404 / Route not found</p>
       <p class="code" aria-hidden="true">404</p>
       <h1>This page <em>does not exist.</em></h1>
-      <p class="lead">The link may be broken, or the template may have moved. Head back to the library and explore all 19 live builds.</p>
+      <p class="lead">The link may be broken, or the template may have moved. Head back to the library and explore all 26 live builds.</p>
       <div class="actions">
         <a class="btn btn-primary" href="./">Browse all templates</a>
         <a class="btn btn-ghost" href="https://f9xr.org/">F9XR Team home</a>
@@ -262,6 +284,19 @@
           <li><a href="https://f9xr.org/templates/sitemap.xml">Templates Sitemap</a></li>
         </ul>
       </div>
+    </div>
+    <div class="wrap footer-socials">
+      <p>Follow F9XR Team</p>
+      <ul class="socials" aria-label="F9XR Team social links">
+        <li><a href="https://instagram.com/f9xrteam" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#s-instagram"/></svg></a></li>
+        <li><a href="https://linkedin.com/company/f9xrteam" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#s-linkedin"/></svg></a></li>
+        <li><a href="https://github.com/f9xr" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#s-github"/></svg></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61586225441401" target="_blank" rel="noopener noreferrer" title="Facebook Page" aria-label="Facebook Page"><svg class="icon" aria-hidden="true"><use href="#s-facebook"/></svg></a></li>
+        <li><a href="https://www.facebook.com/share/g/18J9AMKqRC/" target="_blank" rel="noopener noreferrer" title="Facebook Group" aria-label="Facebook Group"><svg class="icon" aria-hidden="true"><use href="#s-facebook"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@QuarterlyLIV" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#s-youtube"/></svg></a></li>
+        <li><a href="https://pinterest.com/f9xr" target="_blank" rel="noopener noreferrer" title="Pinterest" aria-label="Pinterest"><svg class="icon" aria-hidden="true"><use href="#s-pinterest"/></svg></a></li>
+        <li><a href="https://twitter.com/f9xrteam" target="_blank" rel="noopener noreferrer" title="X / Twitter" aria-label="X / Twitter"><svg class="icon" aria-hidden="true"><use href="#s-twitter"/></svg></a></li>
+      </ul>
     </div>
     <div class="wrap footer-bottom">
       <p><a href="https://f9xr.org/">Made by F9XR Team</a></p>

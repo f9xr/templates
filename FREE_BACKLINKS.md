@@ -42,7 +42,7 @@ This list focuses on places where a link is earned by submitting a real template
 | [Awesome lists on GitHub](https://github.com/topics/awesome-html-templates) | Curated GitHub lists | Free | Mostly nofollow, high referral value | Suggest the library as a resource in open HTML/CSS/Bootstrap awesome lists where submissions are accepted. | Medium |
 | [DEV Community](https://dev.to/) | Developer publishing | Free | Varies, verify live | Publish a build breakdown of a template with code notes and a live demo link. | Medium |
 | [Hashnode](https://hashnode.com/) | Developer blogging | Free plan | Varies, verify live | Write a tutorial on the CSS View Transitions setup and link `f9xr.org/templates`. | Medium |
-| [Hacker News (Show HN)](https://news.ycombinator.com/) | Technical community | Free | Mixed | Post `Show HN: F9XR Templates, 19 live HTML and CSS builds` with no signup walls. Follow Show HN rules. | Medium |
+| [Hacker News (Show HN)](https://news.ycombinator.com/) | Technical community | Free | Mixed | Post `Show HN: F9XR Templates, 26 live HTML and CSS builds` with no signup walls. Follow Show HN rules. | Medium |
 | [Product Hunt](https://www.producthunt.com/) | Product launchpad | Free | Nofollow | Launch the library with clear visuals, a concise tagline, and a pinned maker comment. | High |
 | [DevHunt](https://devhunt.org/) | Developer launchpad | Free plan | Varies, verify live | List the template collection for developer feedback and discovery. | Medium |
 | [Indie Hackers](https://www.indiehackers.com/products) | Indie product directory | Free | Varies, verify live | Add the library as a product and share a build story in the community. | Medium |
@@ -74,7 +74,7 @@ These are your own properties. They do not provide external backlinks, but they 
 
 | F9XR property | URL | Suggested action |
 |---|---|---|
-| F9XR Articles | [https://f9xr.org/articles/](https://f9xr.org/articles/) | Publish a "19 free HTML templates" guide linking to individual demos. |
+| F9XR Articles | [https://f9xr.org/articles/](https://f9xr.org/articles/) | Publish a "26 free HTML templates" guide linking to individual demos. |
 | Free Backlink Creation Sites | [https://f9xr.org/directories/free-backlink-creation-sites.html](https://f9xr.org/directories/free-backlink-creation-sites.html) | Add the templates showcase as a featured example in the directory. |
 | Project Submission Sites | [https://f9xr.org/directories/project-submission-sites.html](https://f9xr.org/directories/project-submission-sites.html) | Link the showcase from the relevant submission category. |
 | Product Launch Directories | [https://f9xr.org/directories/product-launch-directories.html](https://f9xr.org/directories/product-launch-directories.html) | Reference the template library as a launch asset. |
