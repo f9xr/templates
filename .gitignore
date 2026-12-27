@@ -8,6 +8,7 @@ _build_misc.py
 
 # Local tooling
 skills/
+docs/
 
 # OS / editor
 .DS_Store

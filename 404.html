@@ -3,65 +3,270 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Not Found | F9XR Client Projects</title>
-  <meta name="description" content="The page you're looking for doesn't exist. Browse F9XR client projects instead.">
+  <title>Page Not Found | F9XR Templates</title>
+  <meta name="description" content="The page you requested is not in the F9XR Templates library. Browse the full collection of live website templates instead.">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#0a0a0a">
-  <link rel="canonical" href="https://f9xr.github.io/Client-Projects/404.html">
-  <link rel="icon" type="image/png" sizes="32x32" href="/Client-Projects/assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/Client-Projects/assets/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/Client-Projects/assets/apple-touch-icon.png">
+  <meta name="author" content="F9XR Team">
+  <meta name="theme-color" content="#212529">
+  <link rel="canonical" href="https://f9xr.org/templates/404.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://f9xr.org/templates/404.html">
+  <meta property="og:title" content="Page Not Found | F9XR Templates">
+  <meta property="og:description" content="Browse the full collection of live website templates from F9XR Team.">
+  <meta property="og:image" content="https://f9xr.org/templates/assets/logo.png">
+  <meta property="og:site_name" content="F9XR Team">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Page Not Found | F9XR Templates">
+  <meta name="twitter:description" content="Browse the full collection of live website templates from F9XR Team.">
+  <meta name="twitter:image" content="https://f9xr.org/templates/assets/logo.png">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
   <style>
-    :root { --bg:#080808; --text:#f2f2f0; --muted:#9a9a96; --accent:#ff4d5a; --line:rgba(255,255,255,0.08); }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Sora',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;}
-    a{color:inherit}
-    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
-    .skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;padding:12px 20px;background:var(--accent);color:#fff;border-radius:8px;z-index:10000;font-weight:600;}
-    header{padding:28px 24px;border-bottom:1px solid var(--line);}
-    .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:1.35rem;letter-spacing:-0.02em;}
-    .brand-mark{width:36px;height:36px;border-radius:9px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:0.85rem;color:#fff;font-weight:800;}
-    .brand span{color:var(--accent);}
-    main{flex:1;display:flex;align-items:center;justify-content:center;padding:64px 24px;text-align:center;}
-    .code{font-size:clamp(6rem,18vw,12rem);font-weight:800;line-height:0.9;letter-spacing:-0.05em;color:var(--accent);margin-bottom:16px;}
-    h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:16px;}
-    p{color:var(--muted);max-width:440px;margin:0 auto 32px;line-height:1.75;font-size:1rem;}
-    .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:10px;font-weight:600;font-size:0.92rem;text-decoration:none;transition:transform .2s ease, background-color .2s ease;}
-    .btn:hover{transform:translateY(-2px);}
-    .btn-primary{background:var(--accent);color:#fff;}
-    .btn-ghost{border:1px solid var(--line);color:var(--text);}
-    .btn-ghost:hover{border-color:rgba(255,255,255,0.25);}
-    footer{padding:28px 24px;border-top:1px solid var(--line);color:#6e6e6a;font-size:0.86rem;text-align:center;}
-    footer a{color:var(--text);text-decoration:none;font-weight:600;}
-    footer a:hover{text-decoration:underline;}
-    @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:0.01ms !important;scroll-behavior:auto !important;}}
+    @view-transition {
+      navigation: auto;
+    }
+
+    :root {
+      --carbon: #212529;
+      --gunmetal: #343a40;
+      --iron: #495057;
+      --platinum: #e9ecef;
+      --snow: #f8f9fa;
+      --blue: #3b82f6;
+      --blue-bright: #60a5fa;
+      --footer-bg: #0a0a0a;
+      --line: rgba(233, 236, 239, 0.12);
+      --radius-lg: 32px;
+      --max: 1320px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--carbon); }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--carbon); color: var(--snow);
+      min-height: 100vh; display: flex; flex-direction: column;
+      line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; }
+    :focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 4px; border-radius: 6px; }
+    .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus {
+      position: fixed; left: 20px; top: 20px; width: auto; height: auto;
+      padding: 12px 22px; background: var(--blue); color: #fff;
+      border-radius: 12px; z-index: 10000; font-weight: 700;
+    }
+    .wrap { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+    .atmosphere {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 82% 12%, rgba(59, 130, 246, 0.18), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 8% 62%, rgba(59, 130, 246, 0.09), transparent 70%),
+        var(--carbon);
+    }
+    .atmosphere::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(233, 236, 239, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(233, 236, 239, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+    }
+    .nav-shell { position: sticky; top: 16px; z-index: 60; padding: 0 24px; view-transition-name: site-header; }
+    .nav {
+      max-width: var(--max); margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px 12px 22px;
+      background: rgba(33, 37, 41, 0.72); backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line); border-radius: 999px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
+      font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em; text-transform: uppercase;
+    }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    .brand em { font-style: normal; color: var(--blue-bright); }
+    .nav-cta {
+      background: var(--blue); color: #fff; text-decoration: none;
+      font-size: 0.82rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; padding: 10px 18px; border-radius: 999px;
+    }
+    .nav-cta:hover { background: var(--blue-bright); color: var(--carbon); }
+
+    main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 80px 0; text-align: center;
+    }
+    .code {
+      font-size: clamp(6rem, 18vw, 12rem); font-weight: 800; line-height: 0.9;
+      letter-spacing: -0.06em; color: var(--blue);
+      background: linear-gradient(95deg, var(--blue-bright), var(--platinum));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 16px; view-transition-name: hero-title;
+    }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--blue-bright); margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4.4vw, 2.8rem); font-weight: 800;
+      text-transform: uppercase; letter-spacing: -0.04em; margin-bottom: 16px;
+    }
+    h1 em { font-style: italic; color: var(--platinum); }
+    .lead { color: var(--platinum); max-width: 520px; margin: 0 auto 34px; font-size: 1rem; }
+    .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 15px 28px; border-radius: 14px; font-weight: 700; font-size: 0.86rem;
+      text-decoration: none; text-transform: uppercase; letter-spacing: 0.04em;
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 0 40px rgba(59, 130, 246, 0.3); }
+    .btn-primary:hover { background: var(--blue-bright); color: var(--carbon); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--snow); background: rgba(255,255,255,0.03); }
+    .btn-ghost:hover { border-color: var(--blue); }
+
+    .site-footer {
+      background: var(--footer-bg); color: var(--platinum);
+      border-top: 1px solid var(--line); padding: 60px 0 28px;
+      view-transition-name: site-footer;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; padding-bottom: 44px; text-align: left; }
+    .footer-brand .brand { margin-bottom: 18px; }
+    .footer-brand p { font-size: 0.88rem; max-width: 320px; margin-bottom: 18px; }
+    .footer-brand .mail {
+      display: inline-block; color: var(--blue-bright); text-decoration: none;
+      font-weight: 700; font-size: 0.92rem; border-bottom: 1px solid rgba(96,165,250,.45);
+    }
+    .footer-col h3 {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #fff; margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: grid; gap: 11px; }
+    .footer-col a { text-decoration: none; font-size: 0.86rem; color: var(--platinum); transition: color .2s ease, padding-left .2s ease; }
+    .footer-col a:hover { color: var(--blue-bright); padding-left: 4px; }
+    .footer-bottom {
+      border-top: 1px solid var(--line); padding-top: 24px;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      font-size: 0.8rem; color: var(--iron);
+    }
+    .footer-bottom a { color: var(--platinum); text-decoration: none; font-weight: 600; }
+    .footer-bottom a:hover { color: var(--blue-bright); }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .nav-shell { top: 10px; padding: 0 12px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: auto; }
+    }
+
+    ::view-transition-old(root) { animation: vt-out-left 260ms cubic-bezier(.4, 0, 1, 1) both; }
+    ::view-transition-new(root) { animation: vt-in-right 320ms cubic-bezier(0, 0, .2, 1) both; }
+    ::view-transition-group(site-header) { animation-duration: 280ms; }
+    ::view-transition-group(hero-title) { animation-duration: 340ms; }
+    @keyframes vt-out-left {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-28px); }
+    }
+    @keyframes vt-in-right {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      ::view-transition-old(root), ::view-transition-new(root),
+      ::view-transition-group(*), ::view-transition-image-pair(*) {
+        animation: none !important; transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header>
-    <a class="brand" href="/Client-Projects/" aria-label="F9XR Client Projects home">
-      <span class="brand-mark" aria-hidden="true">F9</span>
-      <span class="brand-name">F9XR<span>.</span></span>
-    </a>
-  </header>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="nav-shell">
+    <header class="nav" aria-label="Primary navigation">
+      <a class="brand" href="./" aria-label="F9XR Templates home">
+        <img src="assets/logo.webp" alt="" width="36" height="36" decoding="async">
+        <span>F9XR<em>.</em> Templates</span>
+      </a>
+      <a class="nav-cta" href="mailto:hello@f9xr.org">Hire Us</a>
+    </header>
+  </div>
+
   <main id="main">
-    <div>
+    <div class="wrap">
+      <p class="eyebrow">Error 404 / Route not found</p>
       <p class="code" aria-hidden="true">404</p>
-      <h1>This page doesn't exist.</h1>
-      <p>The link may be broken, or the page may have been moved. Head back to the project showcase.</p>
+      <h1>This page <em>does not exist.</em></h1>
+      <p class="lead">The link may be broken, or the template may have moved. Head back to the library and explore all 19 live builds.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="/Client-Projects/">Browse all projects</a>
-        <a class="btn btn-ghost" href="https://f9xr.github.io/">F9XR home</a>
+        <a class="btn btn-primary" href="./">Browse all templates</a>
+        <a class="btn btn-ghost" href="https://f9xr.org/">F9XR Team home</a>
       </div>
     </div>
   </main>
-  <footer>
-    <p><a href="https://f9xr.github.io/" target="_blank" rel="noopener noreferrer">Made by F9XR Team</a></p>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="F9XR Templates home">
+          <img src="assets/logo.webp" alt="" width="36" height="36" decoding="async">
+          <span>F9XR<em>.</em> Templates</span>
+        </a>
+        <p>A live library of website templates and client builds by F9XR Team. Architects of Digital Precision.</p>
+        <a class="mail" href="mailto:hello@f9xr.org">hello@f9xr.org</a>
+      </div>
+      <div class="footer-col">
+        <h3>F9XR Team</h3>
+        <ul>
+          <li><a href="https://f9xr.org/articles/">Articles</a></li>
+          <li><a href="https://f9xr.org/troolify/">Troolify</a></li>
+          <li><a href="https://f9xr.org/directories/">Directories</a></li>
+          <li><a href="https://f9xr.org/seo-audit-report-skill/">SEO Audit Report Skill</a></li>
+          <li><a href="https://f9xr.org/boredpup/">BoredPup</a></li>
+          <li><a href="https://f9xr.org/dev9b/">Dev9B</a></li>
+          <li><a href="https://f9xr.org/resumio/">Resumio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Sitemaps</h3>
+        <ul>
+          <li><a href="https://f9xr.org/sitemap.xml">F9XR Main Sitemap</a></li>
+          <li><a href="https://f9xr.org/dev9b/sitemap.xml">Dev9B Sitemap</a></li>
+          <li><a href="https://f9xr.org/articles/sitemap.xml">Articles Sitemap</a></li>
+          <li><a href="https://f9xr.org/troolify/sitemap.xml">Troolify Sitemap</a></li>
+          <li><a href="https://f9xr.org/boredpup/sitemap.xml">BoredPup Sitemap</a></li>
+          <li><a href="https://f9xr.org/templates/sitemap.xml">Templates Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p><a href="https://f9xr.org/">Made by F9XR Team</a></p>
+      <p>&copy; 2026 F9XR Team. Engineering Digital Growth.</p>
+    </div>
   </footer>
 </body>
 </html>

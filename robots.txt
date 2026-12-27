@@ -1,11 +1,29 @@
+# F9XR Templates robots.txt
+# Canonical host: https://f9xr.org/templates/
+# Contact: hello@f9xr.org
+
 User-agent: *
 Allow: /
 
-# Block local/internal files
-Disallow: /skills/
-Disallow: /_projects.json
-Disallow: /_projects_enriched.json
-Disallow: /_enrich.py
-Disallow: /_build_index.py
+# Keep local tooling and internal working files out of search results
+Disallow: /templates/skills/
+Disallow: /templates/docs/
+Disallow: /templates/_projects.json
+Disallow: /templates/_projects_enriched.json
+Disallow: /templates/_enrich.py
+Disallow: /templates/_build_index.py
+Disallow: /templates/_build_misc.py
 
-Sitemap: https://f9xr.github.io/Client-Projects/sitemap.xml
+# AI policy: aligns with the f9xr.org root robots.txt
+Content-Signal: search=yes
+Content-Signal: ai-input=yes
+Content-Signal: ai-train=no
+Content-Signal: use=reference
+
+# F9XR network sitemaps
+Sitemap: https://f9xr.org/templates/sitemap.xml
+Sitemap: https://f9xr.org/sitemap.xml
+Sitemap: https://f9xr.org/dev9b/sitemap.xml
+Sitemap: https://f9xr.org/articles/sitemap.xml
+Sitemap: https://f9xr.org/troolify/sitemap.xml
+Sitemap: https://f9xr.org/boredpup/sitemap.xml

@@ -1,12 +1,12 @@
 {
-  "name": "F9XR Client Projects",
-  "short_name": "F9XR Projects",
-  "description": "A curated showcase of websites, dashboards, and digital products delivered by the F9XR team.",
-  "start_url": "/Client-Projects/",
-  "scope": "/Client-Projects/",
+  "name": "F9XR Templates",
+  "short_name": "F9XR Templates",
+  "description": "Free HTML, CSS and Bootstrap website templates by F9XR Team.",
+  "start_url": "/templates/",
+  "scope": "/templates/",
   "display": "standalone",
-  "background_color": "#080808",
-  "theme_color": "#080808",
+  "background_color": "#212529",
+  "theme_color": "#212529",
   "icons": [
     {
       "src": "assets/android-chrome-192x192.png",
