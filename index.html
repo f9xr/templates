@@ -372,31 +372,64 @@
       font-weight: 600; letter-spacing: 0.03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .card-media {
+      position: relative;
       overflow: hidden; background: #0a0a0a; aspect-ratio: 16 / 10;
       border-bottom: 1px solid var(--line);
     }
     .card-media img {
       width: 100%; height: 100%; object-fit: cover; object-position: top center;
-      transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease;
+      transition: transform .55s cubic-bezier(.2, .8, .2, 1), filter .35s ease;
+      filter: saturate(0.88) brightness(0.92);
     }
-    .project-card:hover .card-media img { transform: scale(1.04); }
-    .card-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
+    .project-card:hover .card-media img { transform: scale(1.045); filter: saturate(1) brightness(1); }
+    .card-media::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.0) 55%);
+      pointer-events: none;
+    }
+    .card-hover {
+      position: absolute; left: 18px; bottom: 16px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 999px;
+      background: rgba(33, 37, 41, 0.72); border: 1px solid rgba(233,236,239,0.18);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      color: #fff; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      transform: translateY(8px); opacity: 0;
+      transition: transform .28s ease, opacity .28s ease, background-color .2s ease;
+    }
+    .card-hover .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.16); }
+    .project-card:hover .card-hover, .project-card:focus-visible .card-hover { transform: translateY(0); opacity: 1; }
+    .project-card:hover .card-hover { background: rgba(59,130,246,0.88); border-color: rgba(96,165,250,0.5); }
+    .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; gap: 0; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .card-cat {
-      font-size: 0.67rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--blue-bright); margin-bottom: 12px;
+      display: inline-flex; align-items: center;
+      font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--blue-bright); padding: 7px 10px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.22);
     }
+    .card-index { font-size: 0.68rem; font-weight: 700; color: var(--iron); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
     .card-title {
-      font-size: 1.42rem; font-weight: 800; letter-spacing: -0.03em;
-      text-transform: uppercase; line-height: 1.15; margin-bottom: 12px;
+      font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em;
+      text-transform: uppercase; line-height: 1.1; margin-bottom: 10px; color: #fff;
     }
-    .card-desc { font-size: 0.88rem; color: var(--platinum); line-height: 1.7; flex: 1; margin-bottom: 22px; }
+    .card-desc { font-size: 0.86rem; color: #c5ccd3; line-height: 1.75; flex: 1; margin-bottom: 20px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(233,236,239,0.08); }
     .card-link {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
       color: #fff;
     }
     .card-link svg { transition: transform .2s ease; color: var(--blue-bright); }
     .project-card:hover .card-link svg { transform: translateX(6px); }
+    .card-arrow {
+      width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: var(--platinum);
+      transition: background-color .2s ease, border-color .2s ease, transform .2s ease, color .2s ease;
+      flex-shrink: 0;
+    }
+    .project-card:hover .card-arrow { background: var(--blue); border-color: var(--blue); color: #fff; transform: translate(-2px, -2px); }
     .project-card[hidden] { display: none; }
 
     /* About strip */
@@ -567,138 +600,366 @@
         </div>
         <p class="result-count" id="result-count" aria-live="polite">Showing all 19 live projects.</p>
         <div class="projects-grid" id="projects-grid">
-          <a href="AJFitnessGYM/index.html" class="project-card" data-group="business">
+          <a href="AJFitnessGYM/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="business">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/AJFitnessGYM</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/aj-fitness-gym.webp" alt="Real screenshot of the AJ Fitness Gym website template" width="1440" height="900" loading="eager" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Fitness Website</span><h3 class="card-title">AJ Fitness Gym</h3><p class="card-desc">A bold gym website with training programs, class schedules, and membership plans built to turn visitors into members.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Fitness Website</span>
+                <span class="card-index" aria-hidden="true">01 / 19</span>
+              </div>
+              <h3 class="card-title">AJ Fitness Gym</h3>
+              <p class="card-desc">A bold gym website with training programs, class schedules, and membership plans built to turn visitors into members.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="Brivon-v1.0.0/index.html" class="project-card" data-group="business">
+          <a href="Brivon-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="business">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/Brivon-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/brivon.webp" alt="Real screenshot of the Brivon website template" width="1440" height="900" loading="eager" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Photography Studio</span><h3 class="card-title">Brivon</h3><p class="card-desc">A modern photography studio template with portfolio galleries, services, and a clean editorial layout.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Photography Studio</span>
+                <span class="card-index" aria-hidden="true">02 / 19</span>
+              </div>
+              <h3 class="card-title">Brivon</h3>
+              <p class="card-desc">A modern photography studio template with portfolio galleries, services, and a clean editorial layout.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="FoodMart-v1.0.0/index.html" class="project-card" data-group="store">
+          <a href="FoodMart-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="store">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/FoodMart-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/foodmart.webp" alt="Real screenshot of the FoodMart website template" width="1440" height="900" loading="eager" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">eCommerce</span><h3 class="card-title">FoodMart</h3><p class="card-desc">A grocery storefront template with category browsing, deals, and a colorful product-first layout.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">eCommerce</span>
+                <span class="card-index" aria-hidden="true">03 / 19</span>
+              </div>
+              <h3 class="card-title">FoodMart</h3>
+              <p class="card-desc">A grocery storefront template with category browsing, deals, and a colorful product-first layout.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="furni-v1.0.0/index.html" class="project-card" data-group="store">
+          <a href="furni-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="store">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/furni-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/furni.webp" alt="Real screenshot of the Furni website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Furniture Store</span><h3 class="card-title">Furni</h3><p class="card-desc">A furniture and interior design store template with product highlights, testimonials, and a calm shopping flow.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Furniture Store</span>
+                <span class="card-index" aria-hidden="true">04 / 19</span>
+              </div>
+              <h3 class="card-title">Furni</h3>
+              <p class="card-desc">A furniture and interior design store template with product highlights, testimonials, and a calm shopping flow.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="GatiGo/index.html" class="project-card" data-group="product">
+          <a href="GatiGo/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="product">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/GatiGo</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/gatigo.webp" alt="Real screenshot of the GatiGo website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Carpooling Platform</span><h3 class="card-title">GatiGo</h3><p class="card-desc">A carpooling platform that connects drivers with empty seats to commuters traveling the same route.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Carpooling Platform</span>
+                <span class="card-index" aria-hidden="true">05 / 19</span>
+              </div>
+              <h3 class="card-title">GatiGo</h3>
+              <p class="card-desc">A carpooling platform that connects drivers with empty seats to commuters traveling the same route.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="gymlife-v1.0.0/index.html" class="project-card" data-group="lifestyle">
+          <a href="gymlife-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="lifestyle">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/gymlife-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/gymlife.webp" alt="Real screenshot of the GymLife website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Fitness Club</span><h3 class="card-title">GymLife</h3><p class="card-desc">A fitness club website template with class schedules, trainer profiles, and a high-energy dark look.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Fitness Club</span>
+                <span class="card-index" aria-hidden="true">06 / 19</span>
+              </div>
+              <h3 class="card-title">GymLife</h3>
+              <p class="card-desc">A fitness club website template with class schedules, trainer profiles, and a high-energy dark look.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="kaira-v1.0.0/index.html" class="project-card" data-group="store">
+          <a href="kaira-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="store">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/kaira-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/kaira.webp" alt="Real screenshot of the Kaira website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Fashion Store</span><h3 class="card-title">Kaira</h3><p class="card-desc">A fashion store template with lookbook sections, product grids, and a refined boutique feel.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Fashion Store</span>
+                <span class="card-index" aria-hidden="true">07 / 19</span>
+              </div>
+              <h3 class="card-title">Kaira</h3>
+              <p class="card-desc">A fashion store template with lookbook sections, product grids, and a refined boutique feel.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="Lounge-v1.0.0/index.html" class="project-card" data-group="lifestyle">
+          <a href="Lounge-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="lifestyle">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/Lounge-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/lounge.webp" alt="Real screenshot of the Lounge website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Restaurant / Cafe</span><h3 class="card-title">Lounge</h3><p class="card-desc">A restaurant and cafe template with menus, reservations, and a warm, inviting visual style.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Restaurant / Cafe</span>
+                <span class="card-index" aria-hidden="true">08 / 19</span>
+              </div>
+              <h3 class="card-title">Lounge</h3>
+              <p class="card-desc">A restaurant and cafe template with menus, reservations, and a warm, inviting visual style.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="MudraCrypto/index.html" class="project-card" data-group="product">
+          <a href="MudraCrypto/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="product">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/MudraCrypto</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/mudracrypto.webp" alt="Real screenshot of the MudraCrypto website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Web3 Education</span><h3 class="card-title">MudraCrypto</h3><p class="card-desc">A minimalist Web3 education site that teaches people how to earn free cryptocurrency through verified methods.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Web3 Education</span>
+                <span class="card-index" aria-hidden="true">09 / 19</span>
+              </div>
+              <h3 class="card-title">MudraCrypto</h3>
+              <p class="card-desc">A minimalist Web3 education site that teaches people how to earn free cryptocurrency through verified methods.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="nookwell-v1.0.0/index.html" class="project-card" data-group="lifestyle">
+          <a href="nookwell-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="lifestyle">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/nookwell-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/nookwell.webp" alt="Real screenshot of the Nookwell website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Interior / Lifestyle</span><h3 class="card-title">Nookwell</h3><p class="card-desc">A lifestyle and interior brand template with soft typography, spacious layouts, and a gentle editorial tone.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Interior / Lifestyle</span>
+                <span class="card-index" aria-hidden="true">10 / 19</span>
+              </div>
+              <h3 class="card-title">Nookwell</h3>
+              <p class="card-desc">A lifestyle and interior brand template with soft typography, spacious layouts, and a gentle editorial tone.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="Nova-Bootstrap-v1.0.0/index.html" class="project-card" data-group="business">
+          <a href="Nova-Bootstrap-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="business">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/Nova-Bootstrap-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/nova.webp" alt="Real screenshot of the Nova website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Agency Template</span><h3 class="card-title">Nova</h3><p class="card-desc">A Bootstrap agency template for creative teams, with services, work showcases, and a crisp business layout.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Agency Template</span>
+                <span class="card-index" aria-hidden="true">11 / 19</span>
+              </div>
+              <h3 class="card-title">Nova</h3>
+              <p class="card-desc">A Bootstrap agency template for creative teams, with services, work showcases, and a crisp business layout.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="olivia-v1.0.0/index.html" class="project-card" data-group="business">
+          <a href="olivia-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="business">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/olivia-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/olivia.webp" alt="Real screenshot of the Olivia website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Portfolio</span><h3 class="card-title">Olivia</h3><p class="card-desc">A personal portfolio template with bold type, project highlights, and a clean one-page structure.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Portfolio</span>
+                <span class="card-index" aria-hidden="true">12 / 19</span>
+              </div>
+              <h3 class="card-title">Olivia</h3>
+              <p class="card-desc">A personal portfolio template with bold type, project highlights, and a clean one-page structure.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="Poseify-v1.0.0/index.html" class="project-card" data-group="business">
+          <a href="Poseify-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="business">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/Poseify-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/poseify.webp" alt="Real screenshot of the Poseify website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Modeling Agency</span><h3 class="card-title">Poseify</h3><p class="card-desc">A modeling agency website template with talent portfolios, bookings, and a dramatic visual style.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Modeling Agency</span>
+                <span class="card-index" aria-hidden="true">13 / 19</span>
+              </div>
+              <h3 class="card-title">Poseify</h3>
+              <p class="card-desc">A modeling agency website template with talent portfolios, bookings, and a dramatic visual style.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="restoran-v1.0.0/index.html" class="project-card" data-group="lifestyle">
+          <a href="restoran-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="lifestyle">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/restoran-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/restoran.webp" alt="Real screenshot of the Restoran website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Restaurant</span><h3 class="card-title">Restoran</h3><p class="card-desc">A restaurant website template with menus, reservations, chef highlights, and an appetizing layout.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Restaurant</span>
+                <span class="card-index" aria-hidden="true">14 / 19</span>
+              </div>
+              <h3 class="card-title">Restoran</h3>
+              <p class="card-desc">A restaurant website template with menus, reservations, chef highlights, and an appetizing layout.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="RestoreX/index.html" class="project-card" data-group="product">
+          <a href="RestoreX/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="product">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/RestoreX</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/restorex.webp" alt="Real screenshot of the RestoreX website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Discord Bot</span><h3 class="card-title">RestoreX</h3><p class="card-desc">A security and moderation Discord bot that protects servers from raids, nukes, and malicious activity in real time.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Discord Bot</span>
+                <span class="card-index" aria-hidden="true">15 / 19</span>
+              </div>
+              <h3 class="card-title">RestoreX</h3>
+              <p class="card-desc">A security and moderation Discord bot that protects servers from raids, nukes, and malicious activity in real time.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="Studiova-v1.0.0/index.html" class="project-card" data-group="business">
+          <a href="Studiova-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="business">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/Studiova-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/studiova.webp" alt="Real screenshot of the Studiova website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Creative Studio</span><h3 class="card-title">Studiova</h3><p class="card-desc">A creative studio template with case studies, services, and a polished agency presentation.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Creative Studio</span>
+                <span class="card-index" aria-hidden="true">16 / 19</span>
+              </div>
+              <h3 class="card-title">Studiova</h3>
+              <p class="card-desc">A creative studio template with case studies, services, and a polished agency presentation.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="stylish-v1.0.0/index.html" class="project-card" data-group="store">
+          <a href="stylish-v1.0.0/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="store">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/stylish-v1.0.0</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/stylish.webp" alt="Real screenshot of the Stylish website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">eCommerce</span><h3 class="card-title">Stylish</h3><p class="card-desc">A shoe store eCommerce template with product grids, promos, and a sharp retail layout.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">eCommerce</span>
+                <span class="card-index" aria-hidden="true">17 / 19</span>
+              </div>
+              <h3 class="card-title">Stylish</h3>
+              <p class="card-desc">A shoe store eCommerce template with product grids, promos, and a sharp retail layout.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="Waveclickinfo/index.html" class="project-card" data-group="business">
+          <a href="Waveclickinfo/index.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="business">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/Waveclickinfo</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/waveclickinfo.webp" alt="Real screenshot of the Wave Click Info website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">Digital Agency</span><h3 class="card-title">Wave Click Info</h3><p class="card-desc">A digital agency website with services, case studies, blog, and contact flows for corporate clients.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">Digital Agency</span>
+                <span class="card-index" aria-hidden="true">18 / 19</span>
+              </div>
+              <h3 class="card-title">Wave Click Info</h3>
+              <p class="card-desc">A digital agency website with services, case studies, blog, and contact flows for corporate clients.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
-          <a href="zettha-dash/dynamic_discounting_platform.html" class="project-card" data-group="product">
+          <a href="zettha-dash/dynamic_discounting_platform.html" class="project-card" target="_blank" rel="noopener noreferrer" data-group="product">
             <div class="card-chrome" aria-hidden="true"><span class="dot blue"></span><span class="dot"></span><span class="dot"></span><span class="url">f9xr.org/templates/zettha-dash</span></div>
                         <div class="card-media">
               <img src="assets/screenshots/discountflow.webp" alt="Real screenshot of the DiscountFlow website template" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="card-hover"><span class="dot-live" aria-hidden="true"></span>Open live preview</span>
             </div>
-<div class="card-body"><span class="card-cat">SaaS Dashboard</span><h3 class="card-title">DiscountFlow</h3><p class="card-desc">A supply chain finance dashboard for dynamic discounting, invoice management, and cash flow visibility.</p><span class="card-link">Live preview <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="card-cat">SaaS Dashboard</span>
+                <span class="card-index" aria-hidden="true">19 / 19</span>
+              </div>
+              <h3 class="card-title">DiscountFlow</h3>
+              <p class="card-desc">A supply chain finance dashboard for dynamic discounting, invoice management, and cash flow visibility.</p>
+              <div class="card-footer">
+                <span class="card-link">Open live site <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+              </div>
+            </div>
           </a>
         </div>
       </div>
