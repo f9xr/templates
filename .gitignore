@@ -1,0 +1,17 @@
+﻿# Local notes
+todo.txt
+_projects.json
+_projects_enriched.json
+_enrich.py
+_build_index.py
+_build_misc.py
+
+# Local tooling
+skills/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Block local/internal files
+Disallow: /skills/
+Disallow: /_projects.json
+Disallow: /_projects_enriched.json
+Disallow: /_enrich.py
+Disallow: /_build_index.py
+
+Sitemap: https://f9xr.github.io/Client-Projects/sitemap.xml
