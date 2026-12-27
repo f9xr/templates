@@ -1,6 +1,6 @@
 # F9XR Templates
 
-A live library of 19 website templates and client builds by the **F9XR Team**.
+A live library of 19 website templates and client builds by the **F9XR Team**, each with a real desktop screenshot captured from the live demo.
 
 **Live site:** [https://f9xr.org/templates/](https://f9xr.org/templates/)  
 **Contact:** [hello@f9xr.org](mailto:hello@f9xr.org)  
@@ -55,6 +55,7 @@ A live library of 19 website templates and client builds by the **F9XR Team**.
 - `404.html` carries `noindex, follow` and shares the same branding, footer, and View Transitions setup.
 - `robots.txt` and `sitemap.xml` live at the repository root and reference all F9XR sitemaps.
 - `site.webmanifest` and icons live in `assets/` (with a matching `assets/site.webmanifest`).
+- `assets/screenshots/` holds real 1440x900 WebP screenshots of all 19 live template demos, shown on the showcase cards and referenced in the JSON-LD ItemList.
 - `FREE_BACKLINKS.md` lists free, niche-relevant backlink opportunities for this site.
 - Local notes (`todo.txt`), local tooling (`docs/`, `skills/`), and generated helpers are ignored via `.gitignore`.
 
