@@ -117,6 +117,13 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
       margin-bottom: 16px; view-transition-name: hero-title;
     }
+    .breadcrumbs { padding: 28px 0 0; }
+    .breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--iron); }
+    .breadcrumbs li { display: inline-flex; align-items: center; gap: 10px; }
+    .breadcrumbs li + li::before { content: '/'; color: var(--blue); font-weight: 800; }
+    .breadcrumbs a { color: var(--platinum); text-decoration: none; transition: color .2s; }
+    .breadcrumbs a:hover { color: var(--blue-bright); }
+    .breadcrumbs [aria-current="page"] { color: var(--blue-bright); }
     .eyebrow {
       font-size: 0.72rem; font-weight: 800; letter-spacing: 0.2em;
       text-transform: uppercase; color: var(--blue-bright); margin-bottom: 16px;
@@ -239,6 +246,15 @@
   </div>
 
   <main id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <div class="wrap">
+        <ol>
+          <li><a href="https://f9xr.org/">F9XR Team</a></li>
+          <li><a href="./">Templates</a></li>
+          <li aria-current="page">404</li>
+        </ol>
+      </div>
+    </nav>
     <div class="wrap">
       <p class="eyebrow">Error 404 / Route not found</p>
       <p class="code" aria-hidden="true">404</p>

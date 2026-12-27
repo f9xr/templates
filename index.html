@@ -219,7 +219,15 @@
     }
     .nav-cta:hover { background: var(--blue-bright); color: var(--carbon); }
 
-    .hero { padding: 80px 0 56px; }
+    .breadcrumbs { padding: 28px 0 0; }
+    .breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--iron); }
+    .breadcrumbs li { display: inline-flex; align-items: center; gap: 10px; }
+    .breadcrumbs li + li::before { content: '/'; color: var(--blue); font-weight: 800; }
+    .breadcrumbs a { color: var(--platinum); text-decoration: none; transition: color .2s; }
+    .breadcrumbs a:hover { color: var(--blue-bright); }
+    .breadcrumbs [aria-current="page"] { color: var(--blue-bright); }
+
+    .hero { padding: 56px 0 56px; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr); gap: 48px; align-items: end; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 10px;
@@ -443,6 +451,7 @@
     .about-inner h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.04em; margin-bottom: 14px; }
     .about-inner h2 em { font-style: italic; color: var(--blue-bright); }
     .about-inner p { color: var(--platinum); max-width: 700px; font-size: 0.94rem; }
+    .about-inner .submit-note { margin-top: 12px; font-size: 0.82rem; }
     .about-inner a { color: var(--blue-bright); }
 
     .site-footer { background: var(--footer-bg); color: var(--platinum); border-top: 1px solid var(--line); padding: 60px 0 28px; view-transition-name: site-footer; }
@@ -570,6 +579,15 @@
   </div>
 
   <main id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <div class="wrap">
+        <ol>
+          <li><a href="https://f9xr.org/">F9XR Team</a></li>
+          <li aria-current="page">Templates</li>
+        </ol>
+      </div>
+    </nav>
+
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div>
@@ -1213,6 +1231,7 @@
           <p class="section-label">Architects of Digital Precision</p>
           <h2 id="about-title">Curated by <em>F9XR Team.</em></h2>
           <p>We build custom sites and collect useful templates for designers and developers. Want a site tailored to your business instead of a template? Reach the team at <a href="mailto:hello@f9xr.org">hello@f9xr.org</a> or visit <a href="https://f9xr.org/">f9xr.org</a>.</p>
+          <p class="submit-note">Submit a template: <a href="https://themewagon.com/submit-template" target="_blank" rel="noopener noreferrer">ThemeWagon</a> / <a href="https://author.envato.com/hub" target="_blank" rel="noopener noreferrer">Envato Author Hub</a>.</p>
         </div>
         <a class="btn btn-primary" href="https://f9xr.org/pages/contact.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>Start a project</a>
       </div>
